@@ -1,8 +1,6 @@
 # Spotify-Dashboard
 Visualización interactiva de datos de Spotify con Plotly y Dash
 
-# Spotify Track Popularity Dashboard
-
 ## 1. Descripción del proyecto
 
 Este proyecto consiste en el análisis exploratorio de datos musicales de Spotify mediante visualizaciones interactivas desarrolladas con Python, Plotly y Dash.
