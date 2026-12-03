@@ -54,7 +54,12 @@ dcc.Dropdown(
         {'label': '2. Distribución de popularidad', 'value': 'grafica2'},
         {'label': '3. Energia y capacidad de baile', 'value': 'grafica3'},
         {'label': '4. Popularidad por género (Boxplot)', 'value': 'grafica4'},
-        {'label': '5.  Distribucion del tempo', 'value': 'grafica5'}
+        {'label': '5. Distribucion del tempo', 'value': 'grafica5'},
+        {'label': '6. Canciones explícitas vs no explícitas', 'value': 'grafica6'},
+        {'label': '7. Distribución acumulada de popularidad', 'value': 'grafica7'},
+        {'label': '8. Cantidad de canciones por género', 'value': 'grafica8'},
+        {'label': '9. Densidad entre energía y capacidad de baile', 'value': 'grafica9'},
+        {'label': '10. Matriz de correlación', 'value': 'grafica10'},
     ],
     value='grafica1',
     clearable=False
@@ -246,6 +251,158 @@ tiende a presentar un ritmo más rápido, las distribuciones
 se superponen considerablemente.
         """
         
+
+    # Gráfica 6: Dona de canciones explícitas y no explícitas
+    elif seleccion == 'grafica6':
+
+        df_explicit = df.copy()
+        df_explicit['tipo_contenido'] = (
+            df_explicit['explicit']
+            .astype(str)
+            .str.lower()
+            .map({'true': 'Explícitas', 'false': 'No explícitas'})
+        )
+
+        conteo = df_explicit['tipo_contenido'].value_counts().reset_index()
+        conteo.columns = ['tipo_contenido', 'cantidad']
+
+        fig = px.pie(
+            conteo,
+            names='tipo_contenido',
+            values='cantidad',
+            hole=0.5,
+            color='tipo_contenido',
+            color_discrete_map={
+                'Explícitas': '#B91D82',
+                'No explícitas': '#1DB954'
+            },
+            title='Proporción de canciones explícitas y no explícitas'
+        )
+
+        fig.update_traces(textinfo='percent+label')
+
+        descripcion = """
+### Interpretación
+
+El gráfico muestra la proporción de canciones explícitas
+y no explícitas dentro del conjunto de datos.
+
+**Conclusión:** Permite identificar qué tipo de contenido
+predomina en las canciones analizadas.
+        """
+
+    # Gráfica 7: Distribución acumulada de popularidad
+    elif seleccion == 'grafica7':
+
+        fig = px.ecdf(
+            df,
+            x='popularity',
+            labels=etiquetas,
+            title='Distribución acumulada de popularidad'
+        )
+
+        fig.update_traces(
+            line_color='#1DB954',
+            line_width=3
+        )
+
+        descripcion = """
+### Interpretación
+
+La gráfica muestra el porcentaje acumulado de canciones
+que tienen una popularidad igual o menor a cada valor.
+
+**Conclusión:** Permite observar cómo se distribuyen
+los niveles de popularidad de las canciones.
+        """
+
+    # Gráfica 8: Treemap de canciones por género
+    elif seleccion == 'grafica8':
+
+        conteo_generos = (
+            df.groupby('track_genre')
+            .size()
+            .reset_index(name='registros')
+        )
+
+        fig = px.treemap(
+            conteo_generos,
+            path=['track_genre'],
+            values='registros',
+            color='registros',
+            color_continuous_scale='Greens',
+            labels=etiquetas,
+            title='Cantidad de canciones por género musical'
+        )
+
+        descripcion = """
+### Interpretación
+
+Cada rectángulo representa un género musical.
+El tamaño de cada área depende de la cantidad de canciones
+registradas en ese género.
+
+**Conclusión:** Los rectángulos más grandes representan
+los géneros con mayor cantidad de registros.
+        """
+
+    # Gráfica 9: Mapa de densidad
+    elif seleccion == 'grafica9':
+
+        fig = px.density_heatmap(
+            df,
+            x='danceability',
+            y='energy',
+            nbinsx=30,
+            nbinsy=30,
+            color_continuous_scale='Greens',
+            labels=etiquetas,
+            title='Densidad entre energía y capacidad de baile'
+        )
+
+        descripcion = """
+### Interpretación
+
+El mapa de densidad muestra dónde se concentra la mayor
+cantidad de canciones según su energía y capacidad de baile.
+
+**Conclusión:** Las zonas más intensas representan
+combinaciones de características musicales más frecuentes.
+        """
+
+    # Gráfica 10: Matriz de correlación
+    elif seleccion == 'grafica10':
+
+        variables_numericas = (
+            df.select_dtypes(include='number')
+            .drop(columns=['Unnamed: 0'], errors='ignore')
+        )
+
+        correlaciones = variables_numericas.corr()
+
+        fig = px.imshow(
+            correlaciones,
+            text_auto='.2f',
+            color_continuous_scale='RdBu_r',
+            zmin=-1,
+            zmax=1,
+            aspect='auto',
+            title='Matriz de correlación de variables numéricas'
+        )
+
+        descripcion = """
+### Interpretación
+
+La matriz muestra la relación entre las variables numéricas
+del conjunto de datos.
+
+Los valores cercanos a 1 indican correlación positiva,
+los cercanos a -1 indican correlación negativa y los cercanos
+a 0 indican poca correlación lineal.
+
+**Conclusión:** Permite identificar qué características
+musicales tienen relaciones entre sí.
+        """
 
     return fig, descripcion
 
