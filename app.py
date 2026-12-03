@@ -51,7 +51,10 @@ dcc.Dropdown(
     id='selector-grafica',
     options=[
         {'label': '1. Popularidad por género', 'value': 'grafica1'},
-        {'label': '2. Distribución de popularidad', 'value': 'grafica2'}
+        {'label': '2. Distribución de popularidad', 'value': 'grafica2'},
+        {'label': '3. Energia y capacidad de baile', 'value': 'grafica3'},
+        {'label': '4. Popularidad por género (Boxplot)', 'value': 'grafica4'},
+        {'label': '5.  Distribucion del tempo', 'value': 'grafica5'}
     ],
     value='grafica1',
     clearable=False
@@ -150,6 +153,99 @@ def actualizar_grafica(seleccion):
         muestra es de 33.1 y solamente el 4.47% de los
         registros tiene una popularidad de 70 o más.
         """
+
+    elif seleccion == 'grafica3':
+
+        fig = px.scatter(
+            df,
+            x='danceability',
+            y='energy',
+            color='track_genre',
+            color_discrete_map=colores_generos,
+            category_orders={'track_genre': generos},
+            hover_name='track_name',
+            hover_data=['artists', 'popularity'],
+            opacity=0.6,
+            labels=etiquetas,
+            title= 'Hip-hop destaca por su capacidad de baile'
+        )
+        descripcion = """
+    ### Interpretación
+
+Cada punto representa un registro de pop, rock o hip-hop.
+La paleta triádica permite diferenciar los géneros musicales.
+
+**Conclusión:** Hip-hop tiene una capacidad de baile promedio
+de 0.736, frente a 0.627 de pop y 0.539 de rock. Sin embargo,
+existe superposición entre los tres géneros.
+        """
+
+    # Gráfica 4: Boxplot
+
+    elif seleccion == 'grafica4':
+
+        fig = px.box(
+            df_generos,
+            x='track_genre',
+            y='popularity',
+            color='track_genre',
+            color_discrete_map=colores_generos,
+            category_orders={'track_genre': generos},
+            points='outliers',
+            hover_name='track_name',
+            labels=etiquetas,
+            title='Pop presenta la mediana de popularidad más alta'
+        )
+
+        fig.update_layout(showlegend=False)
+
+        descripcion = """
+### Interpretación
+
+Se muestran las medianas, cuartiles y valores atípicos
+de la popularidad de los tres géneros seleccionados.
+
+**Conclusión:** Pop tiene una mediana de popularidad de 66,
+hip-hop de 58 y rock de 0. Al menos la mitad de los registros
+de rock tiene popularidad cero dentro del dataset analizado.
+        """
+
+    # Gráfica 5: Violín
+
+    elif seleccion == 'grafica5':
+
+        df_tempo = df_generos[df_generos['tempo'] > 0]
+
+        fig = px.violin(
+            df_tempo,
+            x='track_genre',
+            y='tempo',
+            color='track_genre',
+            color_discrete_map=colores_generos,
+            category_orders={'track_genre': generos},
+            box=True,
+            points='outliers',
+            hover_name='track_name',
+            hover_data=['artists'],
+            labels=etiquetas,
+            title='Rock tiene un tempo mediano mayor que pop e hip-hop'
+        )
+
+        fig.update_layout(showlegend=False)
+
+        descripcion = """
+### Interpretación
+
+Se muestra la distribución del ritmo en BPM de los tres
+géneros musicales. El ancho del violín representa la
+densidad de los datos.
+
+**Conclusión:** Rock tiene un tempo mediano cercano a
+125 BPM, pop a 118 BPM y hip-hop a 108 BPM. Aunque rock
+tiende a presentar un ritmo más rápido, las distribuciones
+se superponen considerablemente.
+        """
+        
 
     return fig, descripcion
 
