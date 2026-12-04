@@ -37,39 +37,111 @@ etiquetas = {
     'registros': 'Registros'
 }
 
-px.defaults.template = 'plotly_white'
+px.defaults.template = 'plotly_dark'
 
 app = Dash(__name__)
 
-app.layout = html.Div([
 
-    html.H1('Spotify Track Popularity'),
+app.layout = html.Div(className='main-container', children=[
 
-    dcc.Markdown('Integrantes: Francesco Mosso y Jovanna Bech'),
+    # Encabezado
+    html.Div(className='header', children=[
 
-dcc.Dropdown(
-    id='selector-grafica',
-    options=[
-        {'label': '1. Popularidad por género', 'value': 'grafica1'},
-        {'label': '2. Distribución de popularidad', 'value': 'grafica2'},
-        {'label': '3. Energia y capacidad de baile', 'value': 'grafica3'},
-        {'label': '4. Popularidad por género (Boxplot)', 'value': 'grafica4'},
-        {'label': '5. Distribucion del tempo', 'value': 'grafica5'},
-        {'label': '6. Canciones explícitas vs no explícitas', 'value': 'grafica6'},
-        {'label': '7. Distribución acumulada de popularidad', 'value': 'grafica7'},
-        {'label': '8. Cantidad de canciones por género', 'value': 'grafica8'},
-        {'label': '9. Densidad entre energía y capacidad de baile', 'value': 'grafica9'},
-        {'label': '10. Matriz de correlación', 'value': 'grafica10'},
-    ],
-    value='grafica1',
-    clearable=False
-),
+        html.Div(
+            'SPOTIFY ANALYTICS',
+            className='logo'
+        ),
 
-    dcc.Graph(id='grafica'),
+        html.H1(
+            'Explora la música',
+            className='main-title'
+        ),
 
-    dcc.Markdown(id='descripcion')
+        html.P(
+            'Dashboard interactivo de análisis musical '
+            'y popularidad de Spotify.',
+            className='subtitle'
+        ),
+
+        # Integrantes en renglones separados
+        html.Div(
+            [
+                html.P(
+                    'Integrantes:',
+                    className='integrantes-titulo'
+                ),
+                html.P(
+                    'Jovanna Bech',
+                    className='integrante'
+                ),
+                html.P(
+                    'Francesco Mosso',
+                    className='integrante'
+                )
+            ],
+            className='integrantes'
+        )
+
+    ]),
+
+    # Selector
+    html.Div(className='selector-card', children=[
+
+        html.H3(
+            'Selecciona una visualización',
+            className='section-title'
+        ),
+
+        # Dropdown con las 10 opciones originales
+        dcc.Dropdown(
+            id='selector-grafica',
+            className='dropdown-dark',
+            options=[
+                {'label': '1. Popularidad por género', 'value': 'grafica1'},
+                {'label': '2. Distribución de popularidad', 'value': 'grafica2'},
+                {'label': '3. Energia y capacidad de baile', 'value': 'grafica3'},
+                {'label': '4. Popularidad por género (Boxplot)', 'value': 'grafica4'},
+                {'label': '5. Distribucion del tempo', 'value': 'grafica5'},
+                {'label': '6. Canciones explícitas vs no explícitas', 'value': 'grafica6'},
+                {'label': '7. Distribución acumulada de popularidad', 'value': 'grafica7'},
+                {'label': '8. Cantidad de canciones por género', 'value': 'grafica8'},
+                {'label': '9. Densidad entre energía y capacidad de baile', 'value': 'grafica9'},
+                {'label': '10. Matriz de correlación', 'value': 'grafica10'}
+            ],
+            value='grafica1',
+            clearable=False
+        )
+
+    ]),
+
+    # Gráfica
+    html.Div(className='chart-card', children=[
+
+        dcc.Graph(
+            id='grafica',
+            config={
+                'displayModeBar': True,
+                'displaylogo': False
+            }
+        )
+
+    ]),
+
+    # Descripción
+    html.Div(
+        dcc.Markdown(id='descripcion'),
+        className='description-card'
+    ),
+
+    # Pie de página
+    html.Div(
+        'Proyecto académico | Visualización de datos '
+        'con Dash y Plotly',
+        className='footer'
+    )
 
 ])
+
 @app.callback(
     Output('grafica', 'figure'),
     Output('descripcion', 'children'),

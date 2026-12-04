@@ -1,0 +1,332 @@
+
+/* Diseño general */
+body {
+    margin: 0;
+    background-color: #121212;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+}
+
+/* Contenedor principal */
+.main-container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px;
+}
+
+/* Encabezado */
+.header {
+    border-bottom: 1px solid #333333;
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    color: #1DB954;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.main-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #B3B3B3;
+    font-size: 16px;
+}
+
+/* Tarjeta del selector */
+.selector-card {
+    background-color: #242424;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    color: #FFFFFF;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* Tarjeta de visualización */
+.chart-card {
+    background-color: #242424;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+/* Descripción */
+.description-card {
+    background-color: #242424;
+    border-left: 5px solid #1DB954;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #FFFFFF;
+    line-height: 1.7;
+}
+
+/* Identificación */
+.footer {
+    border-top: 1px solid #333333;
+    margin-top: 35px;
+    padding-top: 20px;
+    color: #B3B3B3;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Selector de Dash */
+.Select-control {
+    background-color: #333333 !important;
+    border: 1px solid #555555 !important;
+}
+
+.Select-value-label,
+.Select-placeholder {
+    color: #FFFFFF !important;
+}
+
+.Select-menu-outer {
+    background-color: #333333 !important;
+}
+
+.VirtualizedSelectOption {
+    background-color: #333333;
+    color: #FFFFFF;
+}
+
+.VirtualizedSelectFocusedOption {
+    background-color: #1DB954 !important;
+    color: #121212 !important;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 700px) {
+    .main-container {
+        padding: 15px;
+    }
+
+    .main-title {
+        font-size: 27px;
+    }
+/* Integrantes */
+.integrantes {
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.integrantes-titulo {
+    color: #B3B3B3;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.integrante {
+    color: #FFFFFF;
+    margin: 5px 0;
+}
+
+/* Dropdown oscuro */
+.dropdown-dark .Select-control {
+    background-color: #242424 !important;
+    border: 1px solid #444444 !important;
+    border-radius: 8px;
+}
+
+.dropdown-dark .Select-value-label {
+    color: #FFFFFF !important;
+}
+
+.dropdown-dark .Select-placeholder {
+    color: #B3B3B3 !important;
+}
+
+.dropdown-dark .Select-arrow {
+    border-top-color: #FFFFFF !important;
+}
+
+.dropdown-dark .Select-menu-outer {
+    background-color: #242424 !important;
+    border: 1px solid #444444 !important;
+}
+
+.dropdown-dark .Select-option {
+    background-color: #242424 !important;
+    color: #FFFFFF !important;
+}
+
+.dropdown-dark .Select-option.is-focused {
+    background-color: #333333 !important;
+    color: #1DB954 !important;
+}
+
+.dropdown-dark .Select-option.is-selected {
+    background-color: #1DB954 !important;
+    color: #FFFFFF !important;
+}
+
+/* Compatibilidad con versiones modernas de Dash */
+.dropdown-dark .Select__control {
+    background-color: #242424 !important;
+    border-color: #444444 !important;
+}
+
+.dropdown-dark .Select__single-value {
+    color: #FFFFFF !important;
+}
+
+.dropdown-dark .Select__menu {
+    background-color: #242424 !important;
+}
+
+.dropdown-dark .Select__option {
+    background-color: #242424;
+    color: #FFFFFF;
+}
+
+.dropdown-dark .Select__option--is-focused {
+    background-color: #333333 !important;
+    color: #1DB954 !important;
+}
+
+.dropdown-dark .Select__indicator {
+    color: #FFFFFF !important;
+}
+
+}
+
+
+/* Integrantes */
+.integrantes {
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.integrantes-titulo {
+    color: #B3B3B3;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.integrante {
+    color: #FFFFFF;
+    margin: 5px 0;
+}
+
+/* Dropdown oscuro */
+.dropdown-dark .Select-control {
+    background-color: #242424 !important;
+    border: 1px solid #444444 !important;
+    border-radius: 8px;
+}
+
+.dropdown-dark .Select-value-label {
+    color: #FFFFFF !important;
+}
+
+.dropdown-dark .Select-placeholder {
+    color: #B3B3B3 !important;
+}
+
+.dropdown-dark .Select-arrow {
+    border-top-color: #FFFFFF !important;
+}
+
+.dropdown-dark .Select-menu-outer {
+    background-color: #242424 !important;
+    border: 1px solid #444444 !important;
+}
+
+.dropdown-dark .Select-option {
+    background-color: #242424 !important;
+    color: #FFFFFF !important;
+}
+
+.dropdown-dark .Select-option.is-focused {
+    background-color: #333333 !important;
+    color: #1DB954 !important;
+}
+
+.dropdown-dark .Select-option.is-selected {
+    background-color: #1DB954 !important;
+    color: #FFFFFF !important;
+}
+
+/* Compatibilidad con versiones modernas de Dash */
+.dropdown-dark .Select__control {
+    background-color: #242424 !important;
+    border-color: #444444 !important;
+}
+
+.dropdown-dark .Select__single-value {
+    color: #FFFFFF !important;
+}
+
+.dropdown-dark .Select__menu {
+    background-color: #242424 !important;
+}
+
+.dropdown-dark .Select__option {
+    background-color: #242424;
+    color: #FFFFFF;
+}
+
+.dropdown-dark .Select__option--is-focused {
+    background-color: #333333 !important;
+    color: #1DB954 !important;
+}
+
+.dropdown-dark .Select__indicator {
+    color: #FFFFFF !important;
+}
+
+/* Forzar el fondo oscuro del selector de gráficas */
+#selector-grafica,
+#selector-grafica .Select-control,
+#selector-grafica .Select__control {
+    background-color: #242424 !important;
+    background: #242424 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #555555 !important;
+    border-radius: 8px !important;
+}
+
+/* Texto de la opción seleccionada */
+#selector-grafica .Select-value-label,
+#selector-grafica .Select__single-value {
+    color: #FFFFFF !important;
+}
+
+/* Flecha del selector */
+#selector-grafica .Select-arrow,
+#selector-grafica .Select__indicator {
+    color: #FFFFFF !important;
+}
+
+/* Menú desplegable */
+#selector-grafica .Select-menu-outer,
+#selector-grafica .Select__menu {
+    background-color: #242424 !important;
+    color: #FFFFFF !important;
+}
+
+/* Opciones */
+#selector-grafica .Select-option,
+#selector-grafica .Select__option {
+    background-color: #242424 !important;
+    color: #FFFFFF !important;
+}
+
+/* Opción al pasar el cursor */
+#selector-grafica .Select-option.is-focused,
+#selector-grafica .Select__option--is-focused {
+    background-color: #333333 !important;
+    color: #1DB954 !important;
+}

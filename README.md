@@ -117,14 +117,17 @@ http://127.0.0.1:8050/
 
 ## 7. Estructura del repositorio
 
-```text
+```
 Spotify-Dashboard/
 │
 ├── app.py
 ├── train.csv
 ├── DASHboards_y_Plotly.ipynb
 ├── requirements.txt
-└── README.md
+├── README.md
+│
+└── assets/
+    └── style.css
 ```
 
 ## 8. Resultado del proyecto
